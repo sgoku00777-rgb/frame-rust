@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Frame Rust PoC</string>
+    <string name="wallpaper_label">Frame Rust Live Wallpaper</string>
+    <string name="wallpaper_description">Rust + wgpu live wallpaper engine proof of concept</string>
+</resources>
