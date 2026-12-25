@@ -22,3 +22,5 @@ bytemuck = { version = "1.21", features = ["derive"] }
 opt-level = "s"
 lto = true
 codegen-units = 1
+
+[workspace]

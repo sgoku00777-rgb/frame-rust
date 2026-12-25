@@ -51,14 +51,14 @@ jobs:
           for crate in pkg scene script render; do
             if [ -f "crates/${crate}/Cargo.toml" ]; then
               echo "=== Checking crates/${crate} ==="
-              cargo ndk -t arm64-v8a -p "${ANDROID_API_LEVEL}" check --manifest-path "crates/${crate}/Cargo.toml" || true
+              cargo ndk -t arm64-v8a --platform "${ANDROID_API_LEVEL}" check --manifest-path "crates/${crate}/Cargo.toml" || true
             fi
           done
 
       - name: Build Rust Android host library (arm64-v8a)
         run: |
           mkdir -p android/app/src/main/jniLibs/arm64-v8a
-          cargo ndk             -t arm64-v8a             -p "${ANDROID_API_LEVEL}"             -o android/app/src/main/jniLibs             build --release --manifest-path crates/android-host/Cargo.toml
+          cargo ndk             -t arm64-v8a             --platform "${ANDROID_API_LEVEL}"             -o android/app/src/main/jniLibs             build --release --manifest-path crates/android-host/Cargo.toml
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
